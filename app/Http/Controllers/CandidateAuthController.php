@@ -61,16 +61,13 @@ public function register(Request $request) {
     return redirect()->route('candidate.dashboard')->with('message', 'Registration successful!');
 }
     public function logout(Request $request) {
- 
     Session::flush();
-
-    
     $request->session()->invalidate();
     $request->session()->regenerateToken();
 
-    return redirect('/')->with('message', 'Logged out successfully');
+    // Change this to the login form route
+    return redirect()->route('candidate.login.form')->with('message', 'Logged out successfully');
 }
-
    public function showLogin()
 {
     return view('candidate.index'); 

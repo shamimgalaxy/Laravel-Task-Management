@@ -37,18 +37,18 @@ class SubmissionController extends Controller
 
 public function submitTask(Request $request, $id) 
 {
-    
+    // 1. Auth Check
     if (!Session::has('candidate_id')) {
         return redirect()->route('candidate.login.form')
                          ->with('error', 'Please login first.');
     }
 
-    
+    // 2. Validation
     $request->validate([
         'submission_file' => 'required|file|max:102400',
     ]);
 
-   
+    // 3. File Upload Handling
     $filePath = null;
     if ($request->hasFile('submission_file')) {
         $file     = $request->file('submission_file');
@@ -57,17 +57,19 @@ public function submitTask(Request $request, $id)
         $filePath = 'uploads/submissions/' . $fileName;
     }
 
-    
+    // 4. Save Submission
     $submission = new Submission();
     $submission->task_id = $id;
     $submission->candidate_id = Session::get('candidate_id');
     $submission->submission_file = $filePath;
-    $submission->status = $request->has('is_completed') ? 'completed' : 'pending';
+    
+    // FORCE PENDING STATUS HERE
+    $submission->status = 'pending'; 
+    
     $submission->save();
 
-    
     return redirect()->route('candidate.dashboard')
-                     ->with('message', 'Task submitted successfully!');
+                     ->with('message', 'Task submitted successfully and is now pending approval!');
 }
     
     public function edit($id) {

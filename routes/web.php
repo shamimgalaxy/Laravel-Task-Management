@@ -48,37 +48,24 @@ Route::get('/task-category/{id}', [MyTaskController::class, 'category'])->name('
 Route::get('/task-detail/{id}', [MyTaskController::class, 'detail'])->name('task-detail');
 
 
-
-//  Login/Register Page
+// Login/Register 
 Route::get('/candidate/login', [CandidateAuthController::class, 'showLogin'])->name('candidate.login.form');
 Route::get('/candidate/register', [CandidateAuthController::class, 'index'])->name('candidate.register.form'); 
-
-
 Route::post('/candidate/login', [CandidateAuthController::class, 'login'])->name('candidate.login');
 Route::post('/candidate/register', [CandidateAuthController::class, 'register'])->name('candidate.register');
 
 
+Route::post('/submit-task/{id}', [SubmissionController::class, 'submitTask'])->name('submit.task'); 
+
+
 Route::middleware('candidate')->group(function () {
-    Route::get('/candidate/dashboard', [SubmissionController::class, 'dashboard'])->name('candidate.dashboard');
-    Route::get('/candidate/profile', [CandidateAuthController::class, 'profile'])->name('candidate.profile');
     Route::get('/candidate/logout', [CandidateAuthController::class, 'logout'])->name('candidate.logout');
-    Route::post('/submit-task/{id}', [SubmissionController::class, 'submitTask'])->name('submit.task'); 
-
-
-
-
-
-Route::get('/submission/all', [SubmissionController::class, 'manage'])->name('admin.all');
-
-Route::get('/submission/detail/{id}', [SubmissionController::class, 'detail'])->name('submission.detail');
-Route::get('/submission/edit/{id}', [SubmissionController::class, 'edit'])->name('submission.edit');
-
-
-
-Route::post('/submission/update/{id}', [SubmissionController::class, 'update'])->name('submission.update');
-Route::delete('/submission/delete/{id}', [SubmissionController::class, 'delete'])->name('submission.delete');
-
+    Route::get('/candidate/dashboard', [SubmissionController::class, 'dashboard'])->name('candidate.dashboard');
+    Route::get('/submission/all', [SubmissionController::class, 'manage'])->name('admin.all');
+    Route::get('/submission/detail/{id}', [SubmissionController::class, 'detail'])->name('submission.detail');
+    Route::get('/submission/edit/{id}', [SubmissionController::class, 'edit'])->name('submission.edit');
+    Route::post('/submission/update/{id}', [SubmissionController::class, 'update'])->name('submission.update');
+    Route::delete('/submission/delete/{id}', [SubmissionController::class, 'delete'])->name('submission.delete');
 });
-
 
 require __DIR__.'/auth.php';

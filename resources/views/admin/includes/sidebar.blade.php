@@ -41,16 +41,7 @@
                                 <li><a href="{{ route('admin.all') }}">Manage Submission</a></li>  
                             </ul>
                         </li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
-                            <i class="ti-pie-chart"></i>
-                            <span class="hide-menu">Coupon Module</span>
-                        </a>
-                            <ul aria-expanded="false" class="collapse">
-                                <li><a href="chart-morris.html">Add Coupon</a></li>
-                                <li><a href="chart-chartist.html">Manage Coupon</a></li>
-                               
-                            </ul>
-                        </li>
+                     
                         <li> <a class="has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
                             <i class="ti-light-bulb"></i>
                             <span class="hide-menu">Setting Module</span>

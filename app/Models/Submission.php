@@ -21,4 +21,14 @@ protected $table = 'submit_tasks';
     {
         return $this->belongsTo(Candidate::class);
     }
+    protected static function boot()
+{
+    parent::boot();
+
+    static::creating(function ($model) {
+        if (empty($model->status)) {
+            $model->status = 'pending';
+        }
+    });
+}
 }

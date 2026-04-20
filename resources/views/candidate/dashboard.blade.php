@@ -14,7 +14,7 @@
             <div class="col-lg-6 col-md-6 col-12">
                 <ul class="breadcrumb-nav">
                     <li><a href="{{ url('/') }}"><i class="lni lni-home"></i> Home</a></li>
-                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">{{ Session::get('candidate_name') }}</a></li>
                     <li>Dashboard</li>
                 </ul>
             </div>
@@ -102,7 +102,7 @@
                                     <td>{{ $submission->task->category->name }}</td>
                                     <td>{{ $submission->task->due_date->format('d/m/Y') }}</td>
                                     <td>{{ $submission->status }}</td>
-                                    <td><a href="{{ route('submission.detail', $submission->id) }}" class="btn btn-info btn-sm">View</a></td>
+                                    <td><a href="{{ route('task-detail', $submission->id, $submission->task->id) }}" class="btn btn-info btn-sm">Submit Again</a></td>
                                 </tr>
                                     
                                 @endforeach
